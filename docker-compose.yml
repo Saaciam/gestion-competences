@@ -1,0 +1,42 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8090:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: gdc
+      DB_USER: root
+      DB_PASS: root
+    volumes:
+      - uploads:/var/www/html/public/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./database/gdc.sql:/docker-entrypoint-initdb.d/gdc.sql:ro
+      - donnees:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-proot", "--silent"]
+      interval: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    ports:
+      - "8091:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+
+volumes:
+  donnees:
+  uploads:

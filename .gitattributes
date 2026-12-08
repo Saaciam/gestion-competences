@@ -1,2 +1,3 @@
-# Auto detect text files and perform LF normalization
+# Normalisation des fins de ligne
 * text=auto
+*.ps1 text eol=crlf

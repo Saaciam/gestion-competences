@@ -1,0 +1,5 @@
+# Les fichiers envoyés ne doivent jamais être exécutés comme du PHP
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>
+php_flag engine off

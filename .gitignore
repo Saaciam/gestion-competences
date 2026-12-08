@@ -1,0 +1,17 @@
+# Instance MySQL locale créée par lancer.ps1
+.mysql/
+
+# Configuration propre à chaque machine (mots de passe)
+config/config.local.php
+
+# Photos envoyées depuis l'application
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/.htaccess
+
+# Éditeurs / systèmes
+.DS_Store
+__MACOSX/
+.vscode/
+.idea/
+Thumbs.db
